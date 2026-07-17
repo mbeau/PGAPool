@@ -900,7 +900,7 @@ async function fetchESPN(espnId){
   const doneR2=players.filter(p=>p.finishedR1&&p.finishedR2).length;
   // Cut has happened once 75%+ of field has finished R2 (or R3 has started)
   const r3Started=players.some(p=>p.hasR3);
-  const cutHasHappened=r3Started||(doneR2>=Math.floor(allComps.length*0.95));
+  const cutHasHappened=r3Started||(allComps.length>=100&&doneR2>=Math.floor(allComps.length*0.95));
 
   if(cutHasHappened){
     // Sort all players with 2 complete rounds by score to find the cut line
