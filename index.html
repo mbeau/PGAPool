@@ -922,9 +922,9 @@ async function fetchESPN(espnId){
       else if(isComplete&&p.finishedR1&&p.finishedR2)p.status='complete'; // made cut, tournament done
     });
   }
-  // WD: started but didn't finish R2 and no R3 \u2014 regardless of when cut happened
+  // WD: only flag after cut has happened \u2014 during R1/R2 players may just be mid-round
   players.forEach(p=>{
-    if(p.status==='active'&&(p.startedR1||p.startedR2)&&!p.finishedR2&&!p.hasR3)p.status='wd';
+    if(p.status==='active'&&cutHasHappened&&(p.startedR1||p.startedR2)&&!p.finishedR2&&!p.hasR3)p.status='wd';
   });
 
   // Cut line = worst score among players who made it
