@@ -924,7 +924,7 @@ async function fetchESPN(espnId){
   }
   // WD: only flag after cut has happened \u2014 during R1/R2 players may just be mid-round
   players.forEach(p=>{
-    if(p.status==='active'&&cutHasHappened&&(p.startedR1||p.startedR2)&&!p.finishedR2&&!p.hasR3)p.status='wd';
+    if(p.status==='active'&&cutHasHappened&&(p.startedR2||(p.startedR1&&!p.finishedR1))&&!p.finishedR2&&!p.hasR3)p.status='wd';
   });
 
   // Cut line = worst score among players who made it
